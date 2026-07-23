@@ -1,0 +1,257 @@
+/*
+ * Forex Worldwide — Modernist design system.
+ *
+ * Tokens and component classes ported from the Claude Design bundle:
+ *   _ds/modernist-…/styles.css  (the base system)
+ *   Forex Worldwide Landing.dc.html  (the page's blue-accent override + polish)
+ *
+ * The base system is a mono red-on-white grid; this page re-tints the accent to
+ * the logo blue (#1487cf) and rounds the corners, per the final design pass.
+ */
+
+:root {
+  --color-bg: #f3f2f2;
+  --color-surface: #eae9e9;
+  --color-text: #201e1d;
+
+  /* Accent re-tinted to the logo blue, with a tonal ramp mixed in OKLAB. */
+  --color-accent: #1487cf;
+  --color-accent-100: color-mix(in oklab, var(--color-accent) 9%, white);
+  --color-accent-200: color-mix(in oklab, var(--color-accent) 20%, white);
+  --color-accent-300: color-mix(in oklab, var(--color-accent) 40%, white);
+  --color-accent-400: color-mix(in oklab, var(--color-accent) 72%, white);
+  --color-accent-500: var(--color-accent);
+  --color-accent-600: color-mix(in oklab, var(--color-accent) 88%, black);
+  --color-accent-700: color-mix(in oklab, var(--color-accent) 70%, black);
+  --color-accent-800: color-mix(in oklab, var(--color-accent) 52%, black);
+  --color-accent-900: color-mix(in oklab, var(--color-accent) 38%, black);
+
+  --color-divider: color-mix(in srgb, #201e1d 40%, transparent);
+
+  /* Neutral ramp — unchanged from the base system (OKLCH, shared lightness). */
+  --color-neutral-100: #f8f4f4;
+  --color-neutral-200: #eae7e7;
+  --color-neutral-300: #d7d3d3;
+  --color-neutral-400: #bab6b6;
+  --color-neutral-500: #9b9797;
+  --color-neutral-600: #7d7979;
+  --color-neutral-700: #605d5d;
+  --color-neutral-800: #444141;
+  --color-neutral-900: #2d2b2b;
+
+  --font-heading: var(--font-archivo), system-ui, sans-serif;
+  --font-body: var(--font-archivo), system-ui, sans-serif;
+  --font-heading-weight: 800;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Elevation — soft ink-tinted shadows on the light ground. */
+  --shadow-sm: 0 1px 2px color-mix(in srgb, #2d2b2b 14%, transparent);
+  --shadow-md: 0 3px 10px color-mix(in srgb, #2d2b2b 16%, transparent);
+  --shadow-lg: 0 12px 32px color-mix(in srgb, #2d2b2b 22%, transparent);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+p { margin: 0; }
+img { display: block; max-width: 100%; }
+
+a { color: var(--color-accent-700); text-decoration: none; }
+a:hover { color: var(--color-accent-600); }
+
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+::selection { background: color-mix(in oklab, var(--color-accent) 24%, transparent); }
+
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-thumb { background: var(--color-neutral-400); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-accent); }
+
+input[type='range'] { accent-color: var(--color-accent); height: 4px; }
+
+.grayscale { filter: grayscale(1) contrast(1.08); }
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: 14px;
+  line-height: 1.2;
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid transparent;
+  padding: var(--space-2) calc(var(--space-3) * 1.2);
+  border-radius: 11px;
+  transition: transform 0.2s cubic-bezier(0.2, 0.85, 0.25, 1), box-shadow 0.2s ease,
+    background 0.2s ease, border-color 0.2s ease;
+}
+.btn svg { display: block; }
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--color-accent); color: #fff; }
+.btn-primary:hover { background: var(--color-accent-600); color: #fff; }
+.btn-primary:active { background: var(--color-accent-700); }
+.btn-secondary { border-color: var(--color-divider); color: var(--color-text); }
+.btn-secondary:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
+.btn-ghost { color: var(--color-accent-700); }
+.btn-ghost:hover { background: color-mix(in srgb, var(--color-accent) 10%, transparent); color: var(--color-accent-700); }
+.btn-block { width: 100%; justify-content: flex-start; text-align: left; }
+
+/* ── Tags ────────────────────────────────────────────────────────────────── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  padding: 3px 10px;
+  border-radius: 11px;
+}
+.tag-outline { border: 1px solid var(--color-accent); color: var(--color-accent-700); }
+
+/* ── Inputs ──────────────────────────────────────────────────────────────── */
+.input {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--color-text);
+  caret-color: var(--color-accent);
+  background: #fff;
+  border: 1px solid var(--color-divider);
+  border-radius: 11px;
+}
+.input:hover { border-color: color-mix(in srgb, var(--color-text) 45%, transparent); }
+.input:focus-visible { border-color: var(--color-accent); outline-offset: 0; }
+select.input { border-radius: 11px; }
+
+/* ── Cards ───────────────────────────────────────────────────────────────── */
+.card {
+  border-radius: 16px;
+  transition: transform 0.22s cubic-bezier(0.2, 0.85, 0.25, 1), border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.card:hover { transform: translateY(-5px); }
+.card-kicker { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
+.card-title {
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: 17px;
+  line-height: 1.2;
+}
+.card-body { margin: 0; font-size: 13px; opacity: 0.8; }
+
+/* ── Hero headline underline ─────────────────────────────────────────────── */
+.uline { position: relative; display: inline-block; }
+.uline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.02em;
+  height: 0.08em;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: fww-uline 1s 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* ── Keyframes ───────────────────────────────────────────────────────────── */
+@keyframes fww-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes fww-ring { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes fww-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes fww-slideup { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes fww-uline { to { transform: scaleX(1); } }
+
+/* ── Scroll-reveal (progressive enhancement — only hides when JS is on) ────── */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  filter: blur(7px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.8s ease;
+}
+html.js [data-reveal].is-visible { opacity: 1; transform: none; filter: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  html.js [data-reveal] { opacity: 1; transform: none; filter: none; transition: none; }
+  .uline::after { animation: none; transform: scaleX(1); }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ── Page link + hover states (were DC style-hover attributes) ────────────── */
+.nav-link { color: var(--color-text); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.nav-link:hover { color: var(--color-accent-600); }
+
+.foot-link { color: #c9c7c5; }
+.foot-link:hover { color: #fff; }
+
+.foot-accent { color: var(--color-accent-400); }
+.foot-accent:hover { color: #fff; }
+
+.contact-row { color: inherit; }
+.contact-row:hover { color: var(--color-accent-600); }
+
+.portal-cta-secondary:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
+
+/* Free-tools cards: accent the border and lift on hover. */
+.tool-card { border: 1px solid var(--color-divider); transition: border-color 0.2s, box-shadow 0.2s, transform 0.22s cubic-bezier(0.2, 0.85, 0.25, 1); }
+.tool-card:hover { border-color: var(--color-accent); box-shadow: var(--shadow-md); }
+
+.poster-btn-light:hover { background: var(--color-accent-100) !important; }
+.poster-btn-outline:hover { background: rgba(255, 255, 255, 0.14); }
+
+.swap-btn:hover { background: var(--color-accent-100); }
+
+/* Utility for visually-hidden but screen-reader-accessible content. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
