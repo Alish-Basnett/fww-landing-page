@@ -1,0 +1,163 @@
+/*
+ * "01 · Why us" — the feature bento band.
+ * Section-specific layout only; every colour / spacing / radius / motion value
+ * comes from the global tokens in globals.css. This is a light "receipt" band on
+ * the base paper ground (--paper-1), separated by the standard 2px ink rule.
+ */
+
+/* ── Band ────────────────────────────────────────────────────────────────── */
+.section {
+  position: relative;
+  background: var(--paper-1);
+  border-bottom: 2px solid var(--color-divider);
+}
+
+/* Top 2px ink rule (draws left→right once when it enters view). The global
+ * reduced-motion block forces .rule to scaleX(1) with !important, so it is
+ * pre-drawn and static there. */
+.ruleReveal {
+  margin-bottom: var(--space-8);
+}
+.ruleReveal:global(.is-visible) :global(.rule) {
+  transform: scaleX(1);
+  transition: transform var(--dur-rule) var(--ease-rule);
+}
+
+/* ── Asymmetric bento grid ───────────────────────────────────────────────── */
+/* Mobile-first: single column stack, no horizontal overflow at any width. */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+/* Each grid cell is a <Reveal> wrapper; make it a flex box so the tile inside
+ * stretches to fill the cell's height (needed for the tall dominant tile). */
+.cell {
+  display: flex;
+  min-width: 0; /* prevent flex/grid children from forcing overflow */
+}
+
+/* The tile fills its cell. */
+.tile {
+  flex: 1 1 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Dominant tile — the visual anchor of the grid. */
+.dominant {
+  background: linear-gradient(
+    180deg,
+    var(--paper-card),
+    color-mix(in srgb, var(--color-accent) 4%, var(--paper-card))
+  );
+  padding: var(--space-8);
+}
+.dominant::before {
+  content: '';
+  position: absolute;
+  left: var(--space-8);
+  right: var(--space-8);
+  top: 0;
+  height: 2px;
+  background: var(--color-accent);
+  border-radius: 2px;
+  opacity: 0.85;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.cell:global(.is-visible) .dominant::before {
+  transform: scaleX(1);
+  transition: transform var(--dur-rule) var(--ease-rule) 120ms;
+}
+.dominant :global(.bento__icon) {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  margin-bottom: var(--space-6);
+}
+.dominant :global(.card-title) {
+  font-size: 25px;
+  line-height: 1.15;
+  margin-bottom: var(--space-3);
+}
+/* The dominant tile keeps BentoTile's body but caps its measure for readability. */
+.dominant p {
+  max-width: 46ch;
+}
+
+/* ── Icon pop on reveal (one-time spring, transform only) ─────────────────── */
+.grid :global([data-fx-reveal].is-visible) :global(.bento__icon) {
+  animation: fww-offer-icon var(--dur-state) var(--ease-spring);
+}
+@keyframes fww-offer-icon {
+  from {
+    transform: scale(0.6);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* ── Desktop bento placement ─────────────────────────────────────────────── */
+@media (min-width: 760px) {
+  .grid {
+    grid-template-columns: 1.35fr 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+  /* Dominant: tall left column across both rows. */
+  .cellA {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  .cellB {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .cellC {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  /* Wide tile spans the two right columns on the bottom row. */
+  .cellD {
+    grid-column: 2 / 4;
+    grid-row: 2;
+  }
+  /* Wide tile: icon on the left, title + body stacked on the right. Works with
+   * BentoTile's flat DOM (icon span, h3.card-title, p) via explicit placement. */
+  .cellD .tile {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    column-gap: var(--space-6);
+    align-items: start;
+  }
+  .cellD .tile :global(.bento__icon) {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: start;
+    margin-bottom: 0;
+  }
+  .cellD .tile :global(.card-title) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .cellD .tile p {
+    grid-column: 2;
+    grid-row: 2;
+    max-width: 60ch;
+  }
+}
+
+/* Reduced motion: kill the one-off flourishes with zero layout shift. */
+@media (prefers-reduced-motion: reduce) {
+  .grid :global(.bento__icon) {
+    animation: none !important;
+  }
+  .dominant::before {
+    transform: scaleX(1) !important;
+    transition: none !important;
+  }
+}

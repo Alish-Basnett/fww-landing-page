@@ -1,0 +1,128 @@
+/*
+ * Footer — the editorial-black sign-off.
+ *
+ * A refined dark footer on --ink-black with hairline column rules, a tabular
+ * contact block, and the full regulatory customer notice in the honest micro-
+ * label voice (present + legible, never buried). Section-specific styling only.
+ */
+
+.footer {
+  position: relative;
+  background: var(--ink-black);
+  color: #c9c7c5;
+  border-top: 2px solid var(--color-accent-900);
+}
+
+.inner {
+  padding-block: var(--space-12) var(--space-10);
+}
+
+/* Top hairline the grid seats on (the Swiss double-rule tell). */
+.grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: var(--space-10);
+  padding-bottom: var(--space-10);
+  border-bottom: 1px solid rgba(243, 242, 242, 0.14);
+}
+
+/* Vertical hairline rules between the link columns. */
+.col {
+  position: relative;
+}
+.col + .col {
+  padding-left: var(--space-8);
+  border-left: 1px solid rgba(243, 242, 242, 0.1);
+}
+
+.brand {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+.brandAccent {
+  color: var(--signal-on-dark);
+}
+.tagline {
+  font-size: 13px;
+  margin-top: 6px;
+  color: #8f8d8b;
+}
+.address {
+  font-size: 13.5px;
+  line-height: 1.7;
+  margin-top: var(--space-6);
+  color: #c9c7c5;
+}
+
+.heading {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8f8d8b;
+  margin-bottom: var(--space-4);
+}
+.links {
+  display: grid;
+  gap: var(--space-3);
+  font-size: 14px;
+}
+
+/* Contact link — animated underline-wipe on hover. */
+.contact {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+}
+.contact::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-state) var(--ease-editorial);
+}
+.contact:hover::after,
+.contact:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.legal {
+  font-size: 11px;
+  line-height: 1.7;
+  color: #8f8d8b;
+  margin: var(--space-8) 0 0;
+  max-width: 92ch;
+}
+.copy {
+  font-size: 12px;
+  color: #8f8d8b;
+  margin: var(--space-4) 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+  }
+  .col + .col {
+    padding-left: 0;
+    border-left: none;
+  }
+  .brandCol {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 460px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

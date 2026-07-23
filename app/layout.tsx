@@ -9,6 +9,15 @@ const archivo = Archivo({
   display: 'swap',
 });
 
+// Display cut — the same Archivo family carried on its variable width axis, so
+// oversized headlines can render in an expanded display width (--font-display).
+const archivoDisplay = Archivo({
+  subsets: ['latin'],
+  axes: ['wdth'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
 const SITE_URL = 'https://www.forexworldwide.com';
 const TITLE = 'Forex Worldwide — Move money worldwide. Keep more of it.';
 const DESCRIPTION =
@@ -96,7 +105,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-AU" className={archivo.variable}>
+    <html lang="en-AU" className={`${archivo.variable} ${archivoDisplay.variable}`}>
       <head>
         {/* Flip on the JS class before paint so scroll-reveal never flashes,
             while keeping all content visible when JavaScript is disabled. */}

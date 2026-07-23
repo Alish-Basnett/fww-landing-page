@@ -1,0 +1,221 @@
+/*
+ * RateCalculator — the "instant quote" instrument. A milled-bezel glass plate
+ * (sits inside Hero's <GradientBorder> ink bezel). Pure #fff only on the live
+ * input field; tabular numerics throughout; loss-aversion comparison made vivid.
+ */
+
+.calc {
+  position: relative;
+  background: color-mix(in srgb, #fff 82%, var(--color-bg));
+  border-radius: 12px; /* nests inside the 14px ink bezel frame */
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* ── Header ("system online" bezel) ──────────────────────────────────────── */
+.head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 15px 22px;
+  border-bottom: 2px solid var(--color-divider);
+}
+.headLabel {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.headLive {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--color-neutral-600);
+}
+
+/* One-time-per-6s "system online" hairline sweeping the top bezel. */
+.shimmer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.shimmerLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+  transform: translateX(-120%);
+  animation: fww-shimmer 6s var(--ease-inout) infinite;
+}
+
+/* ── Body ────────────────────────────────────────────────────────────────── */
+.body {
+  padding: 22px;
+}
+.label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-neutral-600);
+  margin-bottom: var(--space-2);
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 108px;
+  gap: var(--space-3);
+  align-items: center;
+}
+.amount {
+  font-size: 24px;
+  padding: 10px 14px;
+  min-height: 48px;
+}
+.select {
+  font-weight: 700;
+  padding: 10px;
+  min-height: 48px;
+}
+
+/* ── Swap ────────────────────────────────────────────────────────────────── */
+.swapRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 15px 0;
+}
+.swapLine {
+  flex: 1;
+  height: 1px;
+  background: var(--color-divider);
+}
+.swap {
+  background: #fff;
+  border: 2px solid var(--color-text);
+  border-radius: var(--radius-input);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color-text);
+  transition: transform var(--dur-micro) var(--ease-spring), background var(--dur-state) var(--ease-editorial);
+  will-change: transform;
+}
+.swap:hover {
+  background: var(--color-accent-100);
+}
+
+/* ── Result ("They receive") ─────────────────────────────────────────────── */
+.receive {
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rateLine {
+  margin-top: var(--space-3);
+  font-size: 13px;
+  color: var(--color-neutral-600);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+/* ── Bank-vs-us comparison (loss aversion) ───────────────────────────────── */
+.compare {
+  margin-top: var(--space-4);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 2px solid var(--color-divider);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.cell {
+  padding: 12px 16px;
+}
+.bankCell {
+  border-right: 2px solid var(--color-divider);
+}
+.cellLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.bankLabel {
+  color: var(--color-neutral-500);
+}
+.bankFig {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-neutral-600);
+  text-decoration: line-through;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
+}
+.keepCell {
+  position: relative;
+  background: var(--color-accent-100);
+}
+.keepLabel {
+  color: var(--color-accent-700);
+}
+.keepFig {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--color-accent-700);
+}
+/* 420ms accent-fill wipe — the reward is the brightest motion in the fold.
+   Remounted via key on every value change; harmless static under reduced motion. */
+.keepFlash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: fww-keep-wipe var(--dur-state) var(--ease-editorial) forwards;
+}
+@keyframes fww-keep-wipe {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.9;
+  }
+  60% {
+    transform: scaleX(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+/* ── CTA + footnote ──────────────────────────────────────────────────────── */
+.cta {
+  margin-top: var(--space-4);
+  padding: 14px 18px;
+  font-size: 15px;
+}
+.foot {
+  margin: 11px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--color-neutral-500);
+}
+
+@media (max-width: 380px) {
+  .row {
+    grid-template-columns: 1fr 92px;
+  }
+}

@@ -1,43 +1,61 @@
 'use client';
 
+/*
+ * Sticky rate/CTA bar — a frosted-glass pill that elegantly reveals after the
+ * hero and follows the reader down, so the live offer is always one tap away.
+ *
+ * Self-manages its visibility (springs up once scrolled past ~760px, hides back
+ * in the hero) via a passive rAF-throttled scroll listener — it no longer relies
+ * on ScrollFx. Shows the true live rate (stickyRate from lib/fx, fed by
+ * useRates) as tabular `.num` and the verbatim "Send money now →" CTA linking to
+ * the portal as before. Reduced-motion safe: it appears instantly with no spring
+ * and no layout shift. Polish lives in StickyBar.module.css.
+ */
+
+import { useEffect, useState } from 'react';
 import { stickyRate } from '@/lib/fx';
 import { useRates } from './RatesProvider';
+import styles from './StickyBar.module.css';
+
+const SHOW_AFTER = 760; // px scrolled past the hero
 
 export function StickyBar() {
   const { rates } = useRates();
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    let queued = false;
+    const measure = () => {
+      queued = false;
+      setShow(window.scrollY > SHOW_AFTER);
+    };
+    const onScroll = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(measure);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    measure();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
     <a
       id="fww-sticky"
       href="https://app.fwwportal.com/en/auth/sign-in/forexworldwide"
-      style={{
-        position: 'fixed',
-        left: '50%',
-        bottom: '20px',
-        transform: 'translate(-50%,140%)',
-        zIndex: 80,
-        display: 'flex',
-        alignItems: 'center',
-        gap: '18px',
-        background: '#141312',
-        color: '#fff',
-        border: '2px solid var(--color-accent)',
-        borderRadius: '16px',
-        padding: '12px 14px 12px 20px',
-        boxShadow: 'var(--shadow-lg)',
-        textDecoration: 'none',
-        transition: 'transform .35s cubic-bezier(.2,.8,.2,1)',
-        whiteSpace: 'nowrap',
-      }}
+      className={`frost ${styles.bar} ${show ? styles.show : ''}`}
+      aria-hidden={!show}
+      tabIndex={show ? undefined : -1}
+      aria-label={`Live rate ${stickyRate(rates)}. Send money now`}
     >
-      <span style={{ display: 'flex', alignItems: 'center', gap: '9px', fontSize: '13px' }}>
-        <span style={{ width: '7px', height: '7px', background: 'var(--color-accent)', animation: 'fww-blink 1.6s infinite' }} />
-        <span style={{ fontVariantNumeric: 'tabular-nums' }}>{stickyRate(rates)}</span>
+      <span className={styles.rate}>
+        <span className={styles.dot} aria-hidden="true" />
+        <span className={`num ${styles.rateNum}`}>{stickyRate(rates)}</span>
       </span>
-      <span style={{ width: '1px', height: '22px', background: 'rgba(243,242,242,.25)' }} />
-      <span className="btn btn-primary" style={{ pointerEvents: 'none' }}>
-        Send money now →
-      </span>
+      <span className={styles.divider} aria-hidden="true" />
+      <span className={styles.cta}>Send money now →</span>
     </a>
   );
 }
