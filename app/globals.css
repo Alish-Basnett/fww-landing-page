@@ -550,16 +550,20 @@ select.input { border-radius: var(--radius-input); }
 
 /* ── Reveal primitives ───────────────────────────────────────────────────── */
 
-/* NEW clip-wipe reveal used by <Reveal>. Hidden only when JS is on. */
+/* Reveal used by <Reveal>. Hidden only when JS is on.
+   NOTE: hide with opacity/transform — NOT clip-path. A clip-path that collapses
+   the box to zero area makes IntersectionObserver report the element as never
+   intersecting, so the reveal could never trigger itself (a deadlock). Opacity
+   is ignored by IntersectionObserver, so the element stays observable. */
 html.js [data-fx-reveal] {
-  clip-path: inset(0 0 100% 0);
-  transform: translateY(12px);
-  will-change: transform, clip-path;
+  opacity: 0;
+  transform: translateY(14px);
+  will-change: opacity, transform;
 }
 html.js [data-fx-reveal].is-visible {
-  clip-path: inset(0 0 0 0);
+  opacity: 1;
   transform: none;
-  transition: clip-path var(--dur-reveal) var(--ease-editorial),
+  transition: opacity var(--dur-reveal) var(--ease-editorial),
     transform var(--dur-reveal) var(--ease-editorial);
 }
 
