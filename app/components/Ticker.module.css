@@ -1,0 +1,88 @@
+/*
+ * FX ticker strip — thin dark "tape" of live indicative rates.
+ * Seamless motion comes from the shared <Marquee> primitive (60s, edge-fade
+ * mask, pause on hover/focus, frozen under reduced motion). One-signal colour:
+ * up = accent, down = neutral — never red/green.
+ */
+
+.ticker {
+  position: relative;
+  background: var(--panel-900);
+  border-bottom: 2px solid var(--color-accent);
+  z-index: 61;
+}
+
+/* Static "live" flag pinned to the left edge, above the marquee fade. */
+.flag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 16px 0 var(--gutter);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--signal-on-dark);
+  background: linear-gradient(90deg, var(--panel-900) 72%, transparent);
+  pointer-events: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.flagDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  flex: none;
+}
+
+.marquee {
+  height: 34px;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 34px;
+  padding: 0 22px;
+  border-right: 1px solid rgba(243, 242, 242, 0.12);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.pair {
+  font-weight: 700;
+  color: #cfcdcb;
+}
+
+.rate {
+  color: #f3f2f2;
+}
+
+.delta {
+  font-weight: 600;
+}
+
+.up {
+  color: var(--signal-on-dark);
+}
+
+.down {
+  color: var(--color-neutral-500);
+}
+
+/* Narrow screens: pull the flag padding in with the gutter, tighten items. */
+@media (max-width: 640px) {
+  .item {
+    padding: 0 16px;
+    gap: 7px;
+  }
+}

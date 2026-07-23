@@ -1,53 +1,37 @@
 'use client';
 
+/*
+ * <Ticker> — the FX tape. A thin dark strip of live indicative rates that
+ * scrolls seamlessly via the shared <Marquee> primitive. Figures are tabular
+ * (.num); movement is one-signal (up = accent, down = neutral — no red/green).
+ * All values come from useRates()/buildTicker — never fabricated. Frozen and
+ * fully legible under prefers-reduced-motion (handled in globals.css).
+ */
+
 import { buildTicker } from '@/lib/fx';
 import { useRates } from './RatesProvider';
+import { Marquee } from './ui';
+import styles from './Ticker.module.css';
 
 export function Ticker() {
   const { rates } = useRates();
   const items = buildTicker(rates);
-  const loop = [...items, ...items]; // duplicate for a seamless -50% marquee
 
   return (
-    <div
-      aria-hidden="true"
-      style={{
-        background: '#141312',
-        color: '#f3f2f2',
-        overflow: 'hidden',
-        whiteSpace: 'nowrap',
-        fontSize: '12.5px',
-        letterSpacing: '.03em',
-        borderBottom: '2px solid var(--color-accent)',
-      }}
-    >
-      <div
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          animation: 'fww-ticker 46s linear infinite',
-          padding: '9px 0',
-        }}
-      >
-        {loop.map((t, i) => (
-          <span
-            key={i}
-            style={{
-              display: 'inline-flex',
-              gap: '9px',
-              alignItems: 'baseline',
-              padding: '0 24px',
-              borderRight: '1px solid rgba(243,242,242,.16)',
-            }}
-          >
-            <span style={{ fontWeight: 700 }}>{t.pair}</span>
-            <span style={{ fontVariantNumeric: 'tabular-nums' }}>{t.rate}</span>
-            <span style={{ fontVariantNumeric: 'tabular-nums', color: t.color, fontWeight: 600 }}>
-              {t.delta}
-            </span>
+    <div className={styles.ticker}>
+      <span className={styles.flag} aria-hidden="true">
+        <span className={`${styles.flagDot} heartbeat`} />
+        Live
+      </span>
+      <Marquee ariaLabel="Live indicative FX rates against the Australian dollar" className={styles.marquee}>
+        {items.map((t) => (
+          <span key={t.pair} className={styles.item}>
+            <span className={styles.pair}>{t.pair}</span>
+            <span className={`num ${styles.rate}`}>{t.rate}</span>
+            <span className={`num ${styles.delta} ${t.up ? styles.up : styles.down}`}>{t.delta}</span>
           </span>
         ))}
-      </div>
+      </Marquee>
     </div>
   );
 }

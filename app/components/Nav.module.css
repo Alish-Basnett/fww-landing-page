@@ -1,0 +1,242 @@
+/*
+ * Sticky glass navigation. Paper-solid at the top; past the hero it condenses,
+ * tints, lifts a soft shadow and wipes in a 2px accent bottom rule. Desktop
+ * shows the full link row + Log in / Get started; below 900px it collapses to a
+ * logo + accessible disclosure menu (focus-trapped panel). Motion is all
+ * transform/opacity and neutralised under prefers-reduced-motion.
+ */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: color-mix(in oklab, var(--color-bg) 82%, transparent);
+  border-bottom: 1px solid transparent;
+  transition: background var(--dur-state) var(--ease-editorial),
+    box-shadow var(--dur-state) var(--ease-editorial),
+    border-color var(--dur-state) var(--ease-editorial);
+}
+@supports (backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px)) {
+  .header {
+    -webkit-backdrop-filter: blur(10px) saturate(1.15);
+    backdrop-filter: blur(10px) saturate(1.15);
+    background: color-mix(in oklab, var(--color-bg) 70%, transparent);
+  }
+}
+
+/* Condensed state past the hero. */
+.header.scrolled {
+  background: color-mix(in oklab, var(--color-bg) 92%, transparent);
+  box-shadow: var(--shadow-lift);
+  border-bottom-color: var(--color-divider);
+}
+@supports (backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px)) {
+  .header.scrolled {
+    background: color-mix(in oklab, var(--color-bg) 84%, transparent);
+  }
+}
+
+/* 2px accent bottom rule that wipes in once scrolled past the hero. */
+.header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-rule) var(--ease-rule);
+  pointer-events: none;
+}
+.header.scrolled::after {
+  transform: scaleX(1);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding-block: 14px;
+  transition: padding-block var(--dur-state) var(--ease-editorial);
+}
+.header.scrolled .bar {
+  padding-block: 9px;
+}
+
+/* ── Logo lockup ─────────────────────────────────────────────────────────── */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  border-radius: 4px;
+}
+.logoImg {
+  height: 44px;
+  width: auto;
+  mix-blend-mode: multiply;
+  transition: height var(--dur-state) var(--ease-editorial);
+}
+.header.scrolled .logoImg {
+  height: 38px;
+}
+
+/* ── Desktop link row ────────────────────────────────────────────────────── */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-left: auto;
+}
+.link {
+  position: relative;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 4px 0;
+  transition: color var(--dur-micro) var(--ease-editorial);
+}
+.link:hover {
+  color: var(--color-accent-600);
+}
+/* Spring underline-wipe on hover/focus. */
+.link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-micro) var(--ease-spring);
+}
+.link:hover::after,
+.link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+.cta {
+  white-space: nowrap;
+}
+
+/* ── Mobile disclosure toggle ────────────────────────────────────────────── */
+.toggle {
+  display: none;
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-input);
+  cursor: pointer;
+  flex: none;
+  transition: border-color var(--dur-state) var(--ease-editorial), background var(--dur-state) var(--ease-editorial);
+}
+.toggle:hover {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+}
+.toggle svg {
+  display: block;
+}
+
+/* ── Mobile panel ────────────────────────────────────────────────────────── */
+.panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 59;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--color-bg) 96%, transparent);
+  border-bottom: 2px solid var(--color-divider);
+  box-shadow: var(--shadow-lg);
+  /* Collapsed by default; height + fade animate open. */
+  max-height: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: max-height var(--dur-state) var(--ease-editorial),
+    opacity var(--dur-state) var(--ease-editorial),
+    visibility 0s linear var(--dur-state);
+}
+@supports (backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px)) {
+  .panel {
+    -webkit-backdrop-filter: blur(12px) saturate(1.1);
+    backdrop-filter: blur(12px) saturate(1.1);
+    background: color-mix(in oklab, var(--color-bg) 86%, transparent);
+  }
+}
+.panel.open {
+  max-height: 78vh;
+  opacity: 1;
+  visibility: visible;
+  overflow-y: auto;
+  transition: max-height var(--dur-state) var(--ease-editorial),
+    opacity var(--dur-state) var(--ease-editorial),
+    visibility 0s;
+}
+
+.panelInner {
+  padding: var(--space-4) var(--gutter) var(--space-8);
+}
+.panelLink {
+  display: block;
+  padding: 14px 0;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-divider);
+  transition: color var(--dur-micro) var(--ease-editorial);
+}
+.panelLink:hover,
+.panelLink:focus-visible {
+  color: var(--color-accent-600);
+}
+.panelActions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: var(--space-6);
+}
+
+/* ── Responsive switch ───────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .nav,
+  .actions {
+    display: none;
+  }
+  .toggle {
+    display: inline-flex;
+  }
+}
+@media (min-width: 901px) {
+  .panel {
+    display: none;
+  }
+}
+
+/* Reduced motion: no timed transitions; state changes are instant, no shift. */
+@media (prefers-reduced-motion: reduce) {
+  .header::after {
+    transition: none;
+  }
+  .panel,
+  .panel.open {
+    transition: none;
+  }
+}

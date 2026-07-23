@@ -1,0 +1,136 @@
+/*
+ * Hero — "The Masthead / Instrument". First light band (paper-1).
+ * Section-specific layout + the display-headline accent treatment + ambient
+ * depth. All colour / spacing / motion pulls from the design tokens; the global
+ * .fx-grain (multiply) already lays paper grain over this band, so none here.
+ */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper-1);
+  border-bottom: 2px solid var(--color-divider);
+}
+
+/* ── Masthead precision rule — draws left→right on load (decorative) ──────── */
+.masthead {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ── Ambient depth: top-lit wash + faint Swiss column guides (parallax) ───── */
+.ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.wash {
+  position: absolute;
+  inset: 0;
+  background: var(--paper-light);
+  opacity: 0.55;
+}
+.guides {
+  position: absolute;
+  inset: -6% 0;
+  transform: translate3d(var(--px, 0), var(--py, 0), 0);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--ink-wash) 0 1px,
+    transparent 1px 33.333%
+  );
+  opacity: 0.7;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent);
+}
+
+/* ── Layout ──────────────────────────────────────────────────────────────── */
+.inner {
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(40px, 6vw, 72px);
+  padding-bottom: var(--section-pad);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(32px, 5vw, 56px);
+  align-items: start;
+}
+/* 1040px guarantees 440 + 400 + gap fits inside the gutter-padded container
+   (no horizontal overflow at the switch point). */
+@media (min-width: 1040px) {
+  .inner {
+    grid-template-columns: minmax(440px, 1.08fr) minmax(400px, 0.92fr);
+    align-items: center;
+  }
+}
+
+.copy {
+  min-width: 0;
+}
+.badgeWrap {
+  margin-bottom: var(--space-6);
+}
+
+/* ── Display headline + accent treatment ─────────────────────────────────── */
+.headline {
+  font-size: clamp(52px, 7.2vw, 96px);
+  margin: 0 0 var(--space-6);
+}
+.accent {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(100deg, var(--color-accent-500), var(--color-accent-700));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* No-clip fallback: solid accent, underline still reads. */
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .accent {
+    color: var(--color-accent-600);
+  }
+}
+
+.lead {
+  margin: 0 0 var(--space-8);
+}
+.lead strong {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.ctas {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-8);
+}
+.ctas :global(.btn) {
+  padding: 15px 30px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.chips {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.chips :global(.tag) {
+  white-space: nowrap;
+}
+
+/* ── Calculator frame ────────────────────────────────────────────────────── */
+.calcWrap {
+  min-width: 0;
+}
+.calcFrame {
+  border-radius: var(--radius-instrument);
+  box-shadow: var(--shadow-accent); /* reserved: hero calculator + primary CTAs */
+}
