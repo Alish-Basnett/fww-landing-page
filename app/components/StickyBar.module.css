@@ -1,0 +1,113 @@
+/*
+ * Sticky rate/CTA bar — a premium frosted-glass pill that follows the user down.
+ *
+ * Self-managed visibility (springs up once scrolled past the hero); mirrors the
+ * live rate so the offer trails the reader. Frosted glass is gated behind
+ * @supports in globals.css (.frost). Section-specific styling only.
+ */
+
+.bar {
+  position: fixed;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom, 0px));
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: calc(100vw - 24px);
+  padding: 10px 12px 10px 18px;
+  border-radius: var(--radius-card);
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+  /* Milled dark bezel to seat the frosted plate. */
+  border: 1px solid rgba(243, 242, 242, 0.12);
+  box-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(20, 135, 207, 0.18);
+  /* Hidden state: parked below the fold. */
+  transform: translate(-50%, 160%);
+  opacity: 0;
+  transition: transform var(--dur-state) var(--ease-spring), opacity var(--dur-state) var(--ease-editorial);
+  will-change: transform, opacity;
+}
+.bar.show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+.bar:hover {
+  box-shadow: 0 22px 52px -18px rgba(0, 0, 0, 0.75), var(--shadow-accent);
+}
+.bar:focus-visible {
+  outline: 2px solid var(--signal-on-dark);
+  outline-offset: 3px;
+}
+
+.rate {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: #eaeef2;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--signal-on-dark);
+  box-shadow: 0 0 8px var(--signal-on-dark);
+  flex: none;
+}
+.rateNum {
+  color: #fff;
+}
+
+.divider {
+  width: 1px;
+  height: 22px;
+  background: rgba(243, 242, 242, 0.18);
+  flex: none;
+}
+
+/* The CTA reads as the page's primary button (accent = the conversion surface). */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: var(--radius-input);
+  background: var(--color-accent);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background var(--dur-state) var(--ease-editorial);
+}
+.bar:hover .cta {
+  background: var(--color-accent-600);
+}
+
+@media (max-width: 420px) {
+  .bar {
+    gap: var(--space-3);
+    padding: 9px 10px 9px 14px;
+  }
+  .rate {
+    font-size: 12px;
+  }
+  .cta {
+    padding: 9px 13px;
+    font-size: 13px;
+  }
+}
+
+/* Reduced motion: appear/disappear instantly, no spring, no shift. */
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+    transform: translate(-50%, 160%);
+  }
+  .bar.show {
+    transform: translate(-50%, 0);
+  }
+}

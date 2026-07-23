@@ -1,0 +1,256 @@
+/*
+ * "03 · Rates, in the open" — the dealing-desk board.
+ *
+ * Section-specific layout only. Every colour / spacing / radius / motion value
+ * comes from the global tokens in globals.css. Light "receipt" band on the
+ * half-tone paper ground (--paper-2). The board itself is a milled-bezel
+ * INSTRUMENT (2px ink, 14px radius) supplied by <GlassCard variant="instrument">.
+ *
+ * One-signal discipline: rises use --up (accent), falls use --down (neutral).
+ * No red/green anywhere on this trust page.
+ */
+
+/* ── Band ────────────────────────────────────────────────────────────────── */
+.section {
+  position: relative;
+  background: var(--paper-2);
+  border-bottom: 2px solid var(--color-divider);
+}
+
+.disclaimer {
+  margin: var(--space-4) 0 0;
+}
+
+/* ── Board shell ─────────────────────────────────────────────────────────── */
+.board {
+  overflow: hidden;
+  /* clip to the instrument bezel (14px frame minus its 2px border) */
+  border-radius: 12px;
+  /* pure-white live instrument surface layered under the tabular grid */
+  background: #fff;
+}
+
+/* Top status strip — the "as of HH:MM" + blinking live dot. */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: 14px var(--space-5);
+  border-bottom: 2px solid var(--color-text);
+  background: linear-gradient(180deg, var(--paper-card), #fff);
+}
+
+.headLive {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-neutral-700);
+}
+
+.headAsOf {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-neutral-600);
+}
+.headAsOf .num {
+  font-size: 12px;
+  color: var(--color-text);
+}
+
+/* ── Column header row (desktop only) ────────────────────────────────────── */
+.colhead {
+  display: none;
+}
+
+/* ── Rows ────────────────────────────────────────────────────────────────── */
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  display: grid;
+  align-items: center;
+  gap: 4px var(--space-4);
+  /* Mobile-first: pair top-left, rate + change stacked beneath, spark spans right. */
+  grid-template-columns: minmax(0, 1fr) 88px;
+  grid-template-areas:
+    'pair   spark'
+    'rate   spark'
+    'change spark';
+  padding: 16px var(--space-5);
+  border-bottom: 1px solid var(--color-divider);
+  min-width: 0;
+  position: relative;
+}
+.row:last-child {
+  border-bottom: 0;
+}
+
+/* Hover/focus: a faint accent wash + a left accent tick (affordance, not alarm). */
+.row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-accent);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform var(--dur-state) var(--ease-spring);
+}
+.row:hover,
+.row:focus-within {
+  background: color-mix(in srgb, var(--color-accent) 4%, transparent);
+}
+.row:hover::before,
+.row:focus-within::before {
+  transform: scaleY(1);
+}
+
+.pair {
+  grid-area: pair;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-neutral-700);
+  min-width: 0;
+}
+
+.rate {
+  grid-area: rate;
+  font-size: clamp(22px, 4.4vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  line-height: 1.1;
+}
+
+.change {
+  grid-area: change;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  min-width: 0;
+}
+.change .num {
+  font-size: 12.5px;
+}
+.up {
+  color: var(--up);
+}
+.down {
+  color: var(--down);
+}
+
+.changeTag {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-neutral-500);
+}
+
+/* Sparkline cell. */
+.spark {
+  grid-area: spark;
+  justify-self: end;
+  align-self: center;
+  width: 88px;
+  height: 40px;
+}
+.sparkSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sparkPath {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── Desktop: single-line dealing-desk rows + column header ───────────────── */
+@media (min-width: 620px) {
+  .colhead {
+    display: grid;
+    align-items: center;
+    gap: var(--space-4);
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.1fr) 104px;
+    grid-template-areas: 'hpair hrate hchange hspark';
+    padding: 10px var(--space-5);
+    border-bottom: 1px solid var(--color-divider);
+    background: var(--paper-card);
+  }
+  .colhead span {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-neutral-500);
+  }
+  .hpair {
+    grid-area: hpair;
+  }
+  .hrate {
+    grid-area: hrate;
+    text-align: right;
+  }
+  .hchange {
+    grid-area: hchange;
+    text-align: right;
+  }
+  .hspark {
+    grid-area: hspark;
+    text-align: right;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.1fr) 104px;
+    grid-template-areas: 'pair rate change spark';
+    padding: 18px var(--space-5);
+    gap: var(--space-4);
+  }
+  .changeTag {
+    display: none;
+  }
+  .pair {
+    font-size: 15px;
+    color: var(--color-text);
+  }
+  .rate {
+    justify-self: end;
+    text-align: right;
+    font-size: 24px;
+  }
+  .change {
+    justify-self: end;
+    flex-direction: row-reverse;
+  }
+  .spark {
+    width: 104px;
+  }
+}
+
+/* ── Reduced motion: kill the affordance transition (no layout shift) ──────── */
+@media (prefers-reduced-motion: reduce) {
+  .row::before {
+    transition: none !important;
+  }
+}

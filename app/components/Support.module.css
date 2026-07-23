@@ -1,0 +1,252 @@
+/*
+ * "07 · Support" — the warm, human contact band before the closing poster.
+ * Section-specific layout only; every colour / spacing / radius / motion value
+ * comes from the global tokens in globals.css. A light "receipt" band on the
+ * half-tone paper stock (--paper-2), separated by the standard 2px ink rule.
+ */
+
+/* ── Band ────────────────────────────────────────────────────────────────── */
+.section {
+  position: relative;
+  background: var(--paper-2);
+  border-bottom: 2px solid var(--color-divider);
+}
+
+/* ── Split layout — mobile-first single column, no horizontal overflow ────── */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-10);
+  align-items: start;
+}
+
+.copy {
+  min-width: 0;
+}
+
+/* ── True credential pills (honesty: real claims only) ───────────────────── */
+.pillRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: calc(-1 * var(--space-4)); /* pull up under the SectionHeader intro */
+  margin-bottom: var(--space-8);
+}
+
+/* ── Contact rows — large, tactile list items ────────────────────────────── */
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--color-text);
+}
+.rowItem {
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-2);
+  color: inherit;
+  border-radius: var(--radius-input);
+  transition: background var(--dur-state) var(--ease-editorial), transform var(--dur-micro) var(--ease-spring);
+}
+.row:hover,
+.row:focus-visible {
+  background: color-mix(in srgb, var(--color-accent) 6%, transparent);
+  transform: translateX(3px);
+  color: inherit;
+}
+
+/* Accent-100 icon tile that FILLS to accent on hover (teaches "blue = go"). */
+.icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-input);
+  background: var(--color-accent-100);
+  color: var(--color-accent-700);
+  transition: background var(--dur-state) var(--ease-editorial), color var(--dur-state) var(--ease-editorial),
+    transform var(--dur-micro) var(--ease-spring);
+}
+.row:hover .icon,
+.row:focus-visible .icon {
+  background: var(--color-accent);
+  color: #fff;
+  transform: scale(1.05);
+}
+.icon svg {
+  display: block;
+}
+
+/* Label + sublabel stack. */
+.text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.label {
+  position: relative;
+  align-self: flex-start;
+  max-width: 100%;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+/* Spring underline-wipe on hover. */
+.label::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-state) var(--ease-editorial);
+}
+.row:hover .label::after,
+.row:focus-visible .label::after {
+  transform: scaleX(1);
+}
+.sub {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--color-neutral-600);
+}
+
+/* Value column — tabular for the phone number; springs its ↗ on hover. */
+.value {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.value > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.arrow {
+  flex: none;
+  color: var(--color-accent);
+  transition: transform var(--dur-micro) var(--ease-spring);
+}
+.row:hover .arrow,
+.row:focus-visible .arrow {
+  transform: translate(3px, -3px);
+}
+
+/* ── Right: milled-bezel instrument frame around the team photo ──────────── */
+.shotWrap {
+  min-width: 0;
+}
+.frame {
+  /* GradientBorder supplies the 2px ink border + one-time accent draw-on. */
+  overflow: hidden;
+  background: var(--paper-card);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 18px 40px -24px rgba(20, 135, 207, 0.28);
+}
+.shot {
+  position: relative;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.photo {
+  min-height: 340px;
+  height: 100%;
+}
+/* Top-lit vignette for depth — decorative, keeps the placeholder obviously a
+ * placeholder while giving the framed photo a premium finish. */
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(32, 30, 29, 0) 55%, rgba(32, 30, 29, 0.28));
+}
+/* Caption chip over the photo foot — a TRUE, human line + shared-clock live dot. */
+.caption {
+  position: absolute;
+  left: var(--space-4);
+  bottom: var(--space-4);
+  right: var(--space-4);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--panel-900) 62%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 0.5px solid rgba(243, 242, 242, 0.16);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #f3f2f2;
+}
+.captionDot {
+  flex: none;
+}
+
+/* ── Desktop split ───────────────────────────────────────────────────────── */
+@media (min-width: 860px) {
+  .grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: var(--space-16);
+  }
+  .row {
+    padding: var(--space-6) var(--space-3);
+  }
+  .photo {
+    min-height: 100%;
+  }
+}
+
+/* Narrow phones: keep the value from crowding — let the label/sub breathe. */
+@media (max-width: 380px) {
+  .icon {
+    width: 40px;
+    height: 40px;
+  }
+  .value {
+    font-size: 14px;
+  }
+}
+
+/* Reduced motion: hover affordances resolve instantly, no autoplay, no shift. */
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .icon,
+  .arrow,
+  .label::after {
+    transition: none;
+  }
+  .row:hover,
+  .row:focus-visible {
+    transform: none;
+  }
+  .row:hover .icon,
+  .row:focus-visible .icon {
+    transform: none;
+  }
+  .row:hover .arrow,
+  .row:focus-visible .arrow {
+    transform: none;
+  }
+}

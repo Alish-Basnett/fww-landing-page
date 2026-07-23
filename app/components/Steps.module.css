@@ -1,0 +1,235 @@
+/*
+ * "04 · How it works" — the onboarding journey band.
+ * Section-specific layout only; every colour / spacing / radius / motion value
+ * comes from the global tokens in globals.css. A half-tone "receipt" band on the
+ * alternating paper stock (--paper-2), separated by the standard 2px ink rule.
+ */
+
+/* ── Band ────────────────────────────────────────────────────────────────── */
+.section {
+  position: relative;
+  background: var(--paper-2);
+  border-bottom: 2px solid var(--color-divider);
+}
+
+/* Top 2px ink rule — draws left→right once on enter. The global reduced-motion
+ * block forces .rule to scaleX(1), so it is pre-drawn and static there. */
+.ruleReveal {
+  margin-bottom: var(--space-10);
+}
+.ruleReveal:global(.is-visible) :global(.rule) {
+  transform: scaleX(1);
+  transition: transform var(--dur-rule) var(--ease-rule);
+}
+
+/* ── Flow (rail + steps) ─────────────────────────────────────────────────── */
+.flow {
+  --node: 52px;
+  position: relative;
+}
+
+/* The progress rail. Mobile-first: a vertical track down the left, running
+ * through the centre of every node; becomes horizontal on desktop. */
+.track {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  /* vertical rail */
+  top: calc(var(--node) / 2);
+  bottom: calc(var(--node) / 2);
+  left: calc(var(--node) / 2 - 1px);
+  width: 2px;
+  background: var(--color-divider);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.trackFill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--color-accent), var(--color-accent-400));
+  transform: scaleY(0);
+  transform-origin: top;
+}
+.track:global(.is-visible) .trackFill {
+  transform: scaleY(1);
+  transition: transform var(--dur-rule) var(--ease-rule) 120ms;
+}
+
+/* ── Steps ───────────────────────────────────────────────────────────────── */
+.steps {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+}
+
+.step {
+  position: relative;
+  min-width: 0;
+  overflow: hidden; /* clips the giant ghost numeral — no horizontal overflow */
+  /* pad the content clear of the vertical rail on mobile */
+  padding-left: calc(var(--node) + var(--space-5));
+  min-height: var(--node);
+}
+
+/* Giant outline ghost numeral behind each step (accent 30%). */
+.ghost {
+  position: absolute;
+  top: -0.34em;
+  right: -0.02em;
+  z-index: 0;
+  font-size: clamp(88px, 15vw, 128px);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-accent) 30%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Node (numeral badge) — the anchor sitting on the rail. */
+.head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  /* pull the node back over the rail's left inset on mobile */
+  margin-left: calc(-1 * (var(--node) + var(--space-5)));
+  margin-bottom: var(--space-4);
+}
+.node {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--node);
+  height: var(--node);
+  border-radius: var(--radius-input);
+  border: 2px solid var(--color-accent);
+  background: var(--paper-card);
+  color: var(--color-accent-700);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Icon tile — accent-100 wash, accent stroke (teaches "blue = go"). */
+.iconTile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-input);
+  background: var(--color-accent-100);
+  color: var(--color-accent);
+}
+
+.title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin: 0 0 var(--space-2);
+  color: var(--color-text);
+}
+.body {
+  position: relative;
+  z-index: 1;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-neutral-700);
+  margin: 0;
+  max-width: 46ch;
+}
+
+/* ── Reassurance strip: CTA + pill chips ─────────────────────────────────── */
+.reassure {
+  margin-top: var(--space-10);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-divider);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+.pills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+/* Bezel-glass chip (mirrors the .pill recipe) with an accent check. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--color-neutral-800);
+  background: color-mix(in srgb, #fff 78%, var(--color-bg));
+  border: 0.5px solid var(--color-divider);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(45, 43, 43, 0.06);
+  white-space: nowrap;
+}
+.pillCheck {
+  flex: none;
+  color: var(--color-accent);
+}
+
+/* ── Desktop: horizontal journey ─────────────────────────────────────────── */
+@media (min-width: 760px) {
+  .track {
+    /* horizontal rail through the node centres */
+    top: calc(var(--node) / 2 - 1px);
+    bottom: auto;
+    left: calc(var(--node) / 2);
+    right: calc(var(--node) / 2);
+    width: auto;
+    height: 2px;
+  }
+  .trackFill {
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-400));
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .track:global(.is-visible) .trackFill {
+    transform: scaleX(1);
+    transition: transform var(--dur-rule) var(--ease-rule) 120ms;
+  }
+
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8);
+    align-items: start;
+  }
+  .step {
+    padding-left: 0;
+    padding-right: var(--space-6);
+  }
+  .head {
+    margin-left: 0;
+  }
+}
+
+/* ── Reduced motion: pre-drawn rail, zero layout shift ───────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .trackFill {
+    transform: none !important;
+    transition: none !important;
+  }
+}

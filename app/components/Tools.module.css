@@ -1,0 +1,41 @@
+/*
+ * "06 · Free tools" — the research-tools band.
+ * Section-specific layout only; every colour / spacing / radius / motion value
+ * comes from the global tokens in globals.css. A light "receipt" band on the
+ * base paper ground (--paper-1), separated by the standard 2px ink rule.
+ */
+
+/* ── Band ────────────────────────────────────────────────────────────────── */
+.section {
+  position: relative;
+  background: var(--paper-1);
+  border-bottom: 2px solid var(--color-divider);
+}
+
+/* ── 3-up grid — mobile-first single column, no horizontal overflow ───────── */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+.cell {
+  display: flex;
+  min-width: 0;
+}
+.tile {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+/* Free-tools elevation: the hover lift carries the --shadow-accent bloom (spec
+ * §8) on top of BentoTile's base border-accent + icon-fill + springing arrow. */
+.tile:hover {
+  box-shadow: var(--shadow-accent);
+}
+
+@media (min-width: 720px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
+}
